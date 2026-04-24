@@ -105,7 +105,9 @@ If an entity already has a reliable `GB-COH` registration number, use that direc
 
 ### Pass 2: Exact normalized name
 
-Use shared cleanup normalization to compare organization names to Companies House search results.
+Use comparison-time normalization in the style of `rigour`/`nomenklatura` to compare organization names to Companies House search results.
+
+If Muckrake needs direct access to those helpers, it should add `rigour` as an explicit dependency instead of relying on `nomenklatura` transitively.
 
 ### Pass 3: CH-specific similarity
 

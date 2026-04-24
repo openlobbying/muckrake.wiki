@@ -23,6 +23,7 @@ The highest-risk failure classes are:
 
 Prioritize tests for:
 
+- integration with comparison-time normalization already provided by `nomenklatura`/`rigour`
 - crawler fixture parsing
 - cleanup functions
 - NER materialization
@@ -71,18 +72,34 @@ Add support utilities for:
 
 Target:
 
-- `muckrake.cleanup` package from `01-cleanup-foundations.md`
+- the thin graph-shaping `muckrake.cleanup` package from `01-cleanup-and-entity-extraction.md`
 
 Examples:
 
 - person title detection
 - public body detection
 - safe split vs no split cases
-- weak vs strong normalization outputs
+- structured hint extraction cases
 
 These should be fast, deterministic, and broad.
 
-### 2. Crawler fixture tests
+Do not duplicate `rigour`’s stopword or token-normalization test surface in Muckrake.
+
+### 2. Blocking and matching normalization integration tests
+
+Target:
+
+- the way loaded Muckrake entities interact with `nomenklatura` blocking and matching
+
+Examples:
+
+- stopwords do not dominate blocking tokens
+- tokenization behaves sensibly for organization and person names
+- shallow punctuation variation does not prevent candidate generation
+
+These should be integration-style tests, not re-implementations of `rigour` unit tests.
+
+### 3. Crawler fixture tests
 
 Target:
 
@@ -109,7 +126,7 @@ What to verify:
 - key properties and relationships
 - safe handling of unresolved text
 
-### 3. NER tests
+### 4. NER tests
 
 Target:
 
@@ -129,7 +146,7 @@ Important edge cases:
 - duplicate approved candidates with same fingerprint
 - no candidate found
 
-### 4. Load and canonical-serving tests
+### 5. Load and canonical-serving tests
 
 Target:
 
@@ -144,7 +161,7 @@ Verify:
 - `MergedSQLView.get_entity()` assembles merged statements correctly
 - search materialization includes canonicalized actors
 
-### 5. Release tests
+### 6. Release tests
 
 Target:
 
@@ -160,7 +177,7 @@ Verify:
 - resolver state is copied before load
 - published DB ends up with expected statements and search materialization
 
-### 6. API tests
+### 7. API tests
 
 Target:
 
@@ -175,7 +192,7 @@ Verify:
 
 Add regression tests whenever API behavior changes or bugs are found manually.
 
-### 7. Frontend contract tests
+### 8. Frontend contract tests
 
 Keep these narrow.
 
@@ -262,9 +279,10 @@ This is the most important cultural change, more than the initial test count.
 ## Suggested milestones
 
 1. Add `pytest` config and test directories.
-2. Add cleanup unit tests.
-3. Add crawler fixture tests for meetings, PRCA, and ORCL.
-4. Add load/canonical-serving tests.
-5. Add release build/publish tests.
-6. Add API contract tests for `/search`, `/stats`, and `/profiles/{id}`.
-7. Add narrow frontend contract tests for route loaders.
+2. Add cleanup unit tests for graph-shaping helpers.
+3. Add integration tests around blocking/matching normalization.
+4. Add crawler fixture tests for meetings, PRCA, and ORCL.
+5. Add load/canonical-serving tests.
+6. Add release build/publish tests.
+7. Add API contract tests for `/search`, `/stats`, and `/profiles/{id}`.
+8. Add narrow frontend contract tests for route loaders.
