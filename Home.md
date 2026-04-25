@@ -1,7 +1,5 @@
 # OpenLobbying Recommendation Plans
 
-This directory contains detailed implementation plans for the major recommendations identified in `muckrake-vs-undertheinfluence-report.md`.
-
 These plans are written for the current OpenLobbying architecture:
 
 - `muckrake/` remains the data pipeline and publishing system.

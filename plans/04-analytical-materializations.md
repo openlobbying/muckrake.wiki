@@ -15,7 +15,7 @@ OpenLobbying already has:
 - graph data via `/entities/{id}/graph`
 - homepage stats via `/stats`
 
-These are solid foundations, but they are still mostly general-purpose entity explorer features. UnderTheInfluence shows the value of more analytical endpoints such as top donors, concentration metrics, and dual-role actors.
+These are solid foundations, but they are still mostly general-purpose entity explorer features.
 
 OpenLobbying should add a carefully chosen subset that fits its current data strengths.
 

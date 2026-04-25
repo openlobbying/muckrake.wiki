@@ -8,7 +8,7 @@ This should be implemented as an explicit post-crawl, pre-release enrichment wor
 
 ## Why this matters
 
-Muckrake already benefits when source data includes company registration numbers, but many organizations enter the graph with names only. UnderTheInfluence demonstrates that Companies House enrichment is one of the highest-value additions for UK influence analysis.
+Muckrake already benefits when source data includes company registration numbers, but many organizations enter the graph with names only.
 
 Benefits:
 
@@ -96,8 +96,6 @@ Important uniqueness choices:
 - separate candidate generation from approval status so the review trail survives reruns
 
 ## Matching strategy
-
-Use a staged strategy similar to the strongest parts of UnderTheInfluence, but adapted to Muckrake’s architecture.
 
 ### Pass 1: Existing registration number
 
